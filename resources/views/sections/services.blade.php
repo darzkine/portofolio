@@ -5,9 +5,9 @@
             <p class="max-w-[60ch] leading-relaxed text-ink-2 lg:col-span-5">Saya tersedia untuk freelance dan kolaborasi dari Medan (WIB). Ceritakan masalahnya lebih dulu, nanti kita tentukan bentuk kerjanya.</p>
         </header>
 
-        <div class="fade-up grid overflow-hidden rounded-[1.75rem] border border-line bg-surface lg:grid-cols-3">
+        <div class="fade-up grid overflow-hidden rounded-[1.75rem] border border-line bg-surface divide-y divide-dashed divide-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             @foreach ($services as $s)
-                <div class="flex flex-col p-6 sm:p-8 {{ $loop->last ? '' : 'dash-b lg:border-b-0 lg:border-r lg:border-dashed lg:border-r-line' }}">
+                <div class="flex flex-col p-6 sm:p-8">
                     <h3 class="text-2xl font-bold tracking-tight">{{ $s['title'] }}</h3>
                     <p class="mt-3 text-ink-2">{{ $s['lead'] }}</p>
                     <ul class="mt-6">

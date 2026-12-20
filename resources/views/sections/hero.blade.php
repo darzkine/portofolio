@@ -19,9 +19,9 @@
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#proyek" class="btn-lime">Lihat Proyek</a>
+                    <a href="#proyek" class="btn-lime">Lihat Proyek<x-icon name="arrow-down" /></a>
                     @if ($owner['has_cv'])
-                        <a href="{{ $owner['cv_url'] }}" download class="btn-outline">Unduh CV</a>
+                        <a href="{{ $owner['cv_url'] }}" download class="btn-outline"><x-icon name="download" />Unduh CV</a>
                     @else
                         <a href="#kontak" class="btn-outline">Hubungi</a>
                     @endif

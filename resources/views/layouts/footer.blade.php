@@ -22,11 +22,12 @@
             <div class="lg:col-span-5">
                 <div class="flex flex-wrap gap-3">
                     <a href="{{ $primary['href'] }}" class="btn-lime" @if ($primary['ext']) target="_blank" rel="noopener noreferrer" @endif>
+                        @if ($o['email'])<x-icon name="mail" />@endif
                         {{ $primary['label'] }}
                         @if ($primary['ext'])<x-icon name="external" /><span class="sr-only"> (membuka tab baru)</span>@endif
                     </a>
                     @if ($o['has_cv'])
-                        <a href="{{ $o['cv_url'] }}" download class="btn-outline-dark">Unduh CV</a>
+                        <a href="{{ $o['cv_url'] }}" download class="btn-outline-dark"><x-icon name="download" />Unduh CV</a>
                     @endif
                 </div>
                 <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-1">
@@ -49,10 +50,14 @@
                     <span class="font-bold tracking-tight">{{ $o['short_name'] }}</span>
                 </div>
                 <p class="mt-4 max-w-[40ch] text-white/80">{{ $o['role'] }} di Medan, Sumatera Utara.</p>
-                <p class="mt-4 flex flex-wrap items-center gap-x-2 text-sm text-white/80">
-                    <span class="h-2 w-2 rounded-full bg-lime"></span>
+                <p class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/80">
+                    <span class="h-2 w-2 rounded-full bg-lime" aria-hidden="true"></span>
+                    <x-icon name="map-pin" class="h-3.5 w-3.5 text-lime" />
                     <span>WIB · Medan, Indonesia</span>
-                    <time data-wib-clock class="tabular-nums" hidden></time>
+                    <span class="inline-flex items-center gap-1">
+                        <x-icon name="clock" class="h-3.5 w-3.5 text-lime" />
+                        <time data-wib-clock class="tabular-nums" hidden></time>
+                    </span>
                 </p>
             </div>
             <div class="lg:col-span-3">

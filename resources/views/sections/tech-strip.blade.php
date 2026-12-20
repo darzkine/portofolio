@@ -1,7 +1,7 @@
 <section aria-label="Filter teknologi" class="js-only dash-t dash-b py-10">
     <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <p class="text-sm text-ink-2">Klik satu teknologi untuk menyaring proyek di bawah.</p>
-        <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-2">
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
             @foreach ($stackFilters as $f)
                 <li>
                     @if ($f['count'] > 0)

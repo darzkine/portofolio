@@ -37,6 +37,7 @@ class PortfolioController extends Controller
 
         $projects = collect($cfg['projects'])->map(function (array $p) use ($slug) {
             $cover = "assets/projects/{$p['slug']}/cover.webp";
+            $coverPath = public_path($cover);
 
             return $p + [
                 'url'              => route('projects.show', $p['slug']),
@@ -44,9 +45,12 @@ class PortfolioController extends Controller
                 'category_slugs'   => array_map($slug, $p['categories']),
                 'stack_slugs'      => array_map($slug, $p['stack']),
                 'search_text'      => Str::lower(implode(' ', [$p['title'], $p['code'], $p['summary'], ...$p['stack'], ...$p['categories']])),
-                'cover_url'        => file_exists(public_path($cover)) ? asset($cover) : null,
+                'cover_url'        => file_exists($coverPath) ? asset($cover).'?v='.filemtime($coverPath) : null,
             ];
         })->values();
+
+        $ogPath = public_path('assets/og-cover.png');
+        $ogImage = file_exists($ogPath) ? asset('assets/og-cover.png').'?v='.filemtime($ogPath) : null;
 
         $owner = $cfg['owner'];
         $hasCv = file_exists(public_path($owner['cv']));
@@ -73,17 +77,19 @@ class PortfolioController extends Controller
         }, $cfg['skills']);
 
         return [
-            'seo'          => $cfg['seo'],
-            'owner'        => $owner,
-            'stats'        => $cfg['stats'],
-            'categories'   => $categories,
-            'stackFilters' => $stackFilters,
-            'heroChips'    => $heroChips,
-            'projects'     => $projects,
-            'skills'       => $skills,
-            'timeline'     => $cfg['timeline'],
-            'services'     => $cfg['services'],
-            'process'      => $cfg['process'],
+            'seo'             => $cfg['seo'],
+            'og_image'        => $ogImage,
+            'owner'           => $owner,
+            'stats'           => $cfg['stats'],
+            'categories'      => $categories,
+            'stackFilters'    => $stackFilters,
+            'heroChips'       => $heroChips,
+            'projects'        => $projects,
+            'archiveProjects' => $cfg['archive_projects'],
+            'skills'          => $skills,
+            'timeline'        => $cfg['timeline'],
+            'services'        => $cfg['services'],
+            'process'         => $cfg['process'],
         ];
     }
 }

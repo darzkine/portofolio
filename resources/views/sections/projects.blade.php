@@ -1,3 +1,13 @@
+@php
+    $catIcon = [
+        'Web App' => 'code',
+        'Mobile' => 'layers',
+        'API & Database' => 'database',
+        'UI/UX' => 'layers',
+        'Desktop' => 'terminal',
+        'AI & Data' => 'terminal',
+    ];
+@endphp
 <section id="proyek" data-section aria-labelledby="proyek-judul" class="py-20 md:py-28">
     <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <header class="fade-up mb-12 grid gap-6 md:mb-16 lg:grid-cols-12 lg:items-end">
@@ -16,8 +26,8 @@
                 @foreach ($categories as $c)
                     <button type="button" class="chip" data-category-filter="{{ $c['slug'] }}" aria-pressed="false"><x-icon name="check" class="chip-check" />{{ $c['label'] }}</button>
                 @endforeach
-                </div>
-            <button type="button" class="btn-outline" data-reset disabled>Reset</button>
+            </div>
+            <button type="button" class="btn-outline shrink-0" data-reset disabled><x-icon name="rotate-ccw" />Reset</button>
         </div>
         <p class="js-only mb-5 font-mono text-xs tabular-nums text-ink-2" role="status" data-results>Menampilkan {{ $projects->count() }} dari {{ $projects->count() }} proyek</p>
 
@@ -29,7 +39,29 @@
 
         <div data-empty hidden class="rounded-[1.75rem] border border-line bg-surface p-8 text-center">
             <p class="text-ink-2">Tidak ada proyek yang cocok dengan penyaringan ini.</p>
-            <button type="button" class="btn-outline mt-4" data-reset>Reset filter</button>
+            <button type="button" class="btn-outline mt-4" data-reset><x-icon name="rotate-ccw" />Reset filter</button>
         </div>
+
+        @if (!empty($archiveProjects))
+            <div class="fade-up mt-16">
+                <h3 class="text-2xl font-bold tracking-tight">Arsip &amp; Eksplorasi Lain</h3>
+                <p class="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-2">Proyek kuliah, utilitas, dan eksperimen tambahan di luar enam studi kasus utama.</p>
+                <ul class="mt-6 dash-b">
+                    @foreach ($archiveProjects as $item)
+                        <li class="dash-t grid gap-2 py-4 md:grid-cols-12 md:items-baseline md:gap-4">
+                            <div class="md:col-span-4">
+                                <p class="font-bold tracking-tight text-charcoal">{{ $item['title'] }}</p>
+                                <p class="mt-0.5 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-teal">
+                                    <x-icon :name="$catIcon[$item['category']] ?? 'code'" class="h-3.5 w-3.5" />
+                                    <span>{{ $item['category'] }}</span>
+                                </p>
+                            </div>
+                            <p class="font-mono text-xs text-ink-2 md:col-span-3">{{ $item['stack'] }}</p>
+                            <p class="text-sm leading-relaxed text-ink-2 md:col-span-5">{{ $item['summary'] }}</p>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
     </div>
 </section>

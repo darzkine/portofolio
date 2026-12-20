@@ -1,3 +1,6 @@
+@php
+    $catIcon = ['Web App' => 'code', 'Mobile' => 'layers', 'API & Database' => 'database', 'UI/UX' => 'layers'];
+@endphp
 @extends('layouts.main')
 
 @section('title', $project['title'].' | Satria Darzkine')
@@ -30,7 +33,7 @@
 
         <div class="mt-10 aspect-[16/10] overflow-hidden rounded-[1.75rem]">
             @if ($project['cover_url'])
-                <img src="{{ $project['cover_url'] }}" alt="Cuplikan layar {{ $project['title'] }}" width="1600" height="1000" decoding="async" class="h-full w-full object-cover">
+                <img src="{{ $project['cover_url'] }}" alt="Poster proyek {{ $project['title'] }}" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-center">
             @else
                 <x-project-cover :project="$project" size="lg" />
             @endif
@@ -64,7 +67,7 @@
                     </ul>
                     <h2 class="mt-6 text-xl font-bold tracking-tight">Kategori</h2>
                     <ul class="mt-3 flex flex-wrap gap-2">
-                        @foreach ($project['categories'] as $c)<li class="badge-lime">{{ $c }}</li>@endforeach
+                        @foreach ($project['categories'] as $c)<li class="badge-lime gap-1.5"><x-icon :name="$catIcon[$c] ?? 'code'" class="h-3.5 w-3.5" />{{ $c }}</li>@endforeach
                     </ul>
                     @if ($project['live'] || $project['github'])
                         <div class="dash-t mt-6 flex flex-wrap gap-3 pt-6">
@@ -82,9 +85,13 @@
 
         <nav aria-label="Proyek lain" class="mt-16">
             <div class="grid gap-4 sm:grid-cols-2">
-                @foreach ([['SEBELUMNYA', $prev], ['BERIKUTNYA', $next]] as [$label, $p])
+                @foreach ([['SEBELUMNYA', $prev, 'arrow-left'], ['BERIKUTNYA', $next, 'arrow-right']] as [$label, $p, $dir])
                     <a href="{{ $p['url'] }}" class="block rounded-2xl border border-line p-5 transition hover:border-forest">
-                        <span class="meta text-ink-2">{{ $label }}</span>
+                        <span class="meta inline-flex items-center gap-1.5 text-ink-2">
+                            @if ($dir === 'arrow-left')<x-icon name="arrow-left" class="h-3.5 w-3.5" />@endif
+                            {{ $label }}
+                            @if ($dir === 'arrow-right')<x-icon name="arrow-right" class="h-3.5 w-3.5" />@endif
+                        </span>
                         <span class="mt-2 block font-mono text-xs uppercase tracking-[0.12em] text-ink-2">{{ $p['code'] }}</span>
                         <span class="mt-1 block text-lg font-bold tracking-tight">{{ $p['title'] }}</span>
                     </a>

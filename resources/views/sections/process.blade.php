@@ -16,7 +16,7 @@
                 <div class="mt-8 flex flex-col items-stretch gap-2 md:flex-row md:items-center" aria-label="Arsitektur NontonYuk" role="group">
                     @foreach ([['Browser', 'Blade dan Tailwind CSS'], ['Laravel 12', 'Render.com'], ['Supabase PostgreSQL', 'database']] as $i => [$node, $sub])
                         @if ($i > 0)
-                            <svg viewBox="0 0 40 24" class="mx-auto h-6 w-10 shrink-0 rotate-90 text-white/60 md:rotate-0" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h30" stroke-dasharray="3 3"/><path d="m30 6 7 6-7 6"/></svg>
+                            <x-icon name="arrow-right" class="mx-auto h-5 w-5 shrink-0 rotate-90 text-white/70 md:rotate-0" />
                         @endif
                         <div class="flex-1 rounded-2xl bg-white/[0.06] p-4">
                             <p class="font-bold text-white">{{ $node }}</p>

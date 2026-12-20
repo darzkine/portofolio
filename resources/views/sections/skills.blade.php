@@ -11,25 +11,25 @@
                     @case('k1')
                         <article class="relative flex min-h-[28rem] flex-col overflow-hidden rounded-[1.75rem] bg-lime-soft p-6 text-forest sm:p-8 lg:col-span-5">
                             @include('sections._skill-text')
-                            <div class="mt-auto pt-6"><x-ui.endpoints /></div>
+                            <div class="mt-auto min-h-0 overflow-hidden pt-6"><x-ui.endpoints /></div>
                         </article>
                     @break
                     @case('k2')
                         <article class="skill-k2 relative flex min-h-[28rem] flex-col overflow-hidden rounded-[1.75rem] p-6 text-forest sm:p-8 lg:col-span-7">
                             @include('sections._skill-text')
-                            <div class="mt-auto pt-6"><x-ui.schema /></div>
+                            <div class="mt-auto min-h-0 overflow-hidden pt-6"><x-ui.schema /></div>
                         </article>
                     @break
                     @case('k3')
                         <article class="skill-k3 relative grid min-h-[30rem] grid-rows-[2fr_3fr] overflow-hidden rounded-[1.75rem] p-6 text-white sm:p-8 lg:col-span-5">
                             <x-ui.phone />
-                            @include('sections._skill-text')
+                            <div class="min-h-0">@include('sections._skill-text')</div>
                         </article>
                     @break
                     @case('k4')
                         <article class="skill-k4 relative grid min-h-[30rem] grid-rows-[11fr_9fr] overflow-hidden rounded-[1.75rem] p-6 text-white sm:p-8 lg:col-span-7 lg:grid-cols-[11fr_9fr] lg:grid-rows-1">
-                            @include('sections._skill-text')
-                            <x-ui.topology />
+                            <div class="min-h-0">@include('sections._skill-text')</div>
+                            <div class="min-h-0 overflow-hidden pt-4 lg:pl-4 lg:pt-0"><x-ui.topology /></div>
                         </article>
                     @break
                 @endswitch
