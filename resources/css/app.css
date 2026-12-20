@@ -5,7 +5,118 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+:root {
+  --bg: #F6F7F5;
+  --surface: #FFFFFF;
+  --forest: #134E2A;
+  --teal: #0F6B54;
+  --green-text: #2E8B22;
+  --lime: #9EE82A;
+  --lime-hover: #8CD61C;
+  --lime-bright: #B6F31E;
+  --lime-soft: #E3F9B5;
+  --charcoal: #1A1D1F;
+  --line: #DCE0D7;
+  --line-soft: #E1E5DC;
+  --ink-2: #4B5563;
+  --ink-3: #6B7280;
+  --placeholder: #9AA3A0;
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+
+  /* gradien kartu Keahlian: hex terkunci */
+  --grad-k2: linear-gradient(160deg, #C8F560 0%, #9EE82A 45%, #4CCB5E 100%);
+  --grad-k3: linear-gradient(180deg, #9EE82A 0%, #3DB75C 14%, #107A42 38%, #0F6B54 100%);
+  --grad-k4-stack: linear-gradient(to top, #4CCB5E 0%, #107A42 42%, #134E2A 100%);
+  --grad-k4-wide: linear-gradient(to left, #4CCB5E 0%, #107A42 42%, #134E2A 100%);
+
+  color-scheme: light;
 }
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--bg);
+  --color-surface: var(--surface);
+  --color-forest: var(--forest);
+  --color-teal: var(--teal);
+  --color-green-text: var(--green-text);
+  --color-lime: var(--lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-lime-bright: var(--lime-bright);
+  --color-lime-soft: var(--lime-soft);
+  --color-charcoal: var(--charcoal);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-placeholder: var(--placeholder);
+}
+
+@theme {
+  --shadow-*: initial;
+  --shadow-soft: 0 20px 60px -20px rgb(19 78 42 / .25);
+  --shadow-card: 0 18px 40px -26px rgb(19 78 42 / .45);
+  --shadow-dark: 0 40px 80px -40px rgb(26 29 31 / .8);
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  ::selection { background: var(--lime-soft); color: var(--forest); }
+  :focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--lime); }
+  ::placeholder { color: var(--ink-3); opacity: 1; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+/* Konten tetap terlihat dan terbaca bila JS gagal */
+html:not(.js) .js-only { display: none; }
+.js .fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s var(--ease-soft), transform .6s var(--ease-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js .fade-up.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .fade-up { opacity: 1; transform: none; transition: none; }
+}
+
+@layer components {
+  .btn-lime, .btn-outline, .btn-outline-dark {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition motion-safe:hover:-translate-y-0.5;
+  }
+  .btn-lime { @apply bg-lime text-forest hover:bg-lime-hover; }
+  .btn-outline { @apply bg-surface border border-line text-charcoal hover:border-forest disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:border-line; }
+  .btn-outline-dark { @apply border border-white/30 text-white hover:border-lime; }
+
+  .badge-forest { @apply inline-flex items-center rounded-full bg-forest px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-lime; }
+  .badge-lime { @apply inline-flex items-center rounded-full bg-lime-soft px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-forest; }
+
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-charcoal transition hover:border-forest;
+  }
+  .chip .chip-check { @apply hidden h-4 w-4; }
+  .chip[aria-pressed="true"] { @apply border-lime bg-lime text-forest; }
+  .chip[aria-pressed="true"] .chip-check { @apply block; }
+
+  .input-pill { @apply min-h-11 w-full rounded-full border border-line bg-surface px-5 text-sm text-charcoal focus:border-forest; }
+
+  .tech-btn { @apply inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-lg font-bold tracking-tight text-ink-2 underline decoration-dashed decoration-1 underline-offset-[6px] transition hover:bg-lime-soft hover:text-forest; }
+  .tech-btn .chip-check { @apply hidden h-4 w-4; }
+  .tech-btn[aria-pressed="true"] { @apply bg-lime text-forest no-underline; }
+  .tech-btn[aria-pressed="true"] .chip-check { @apply block; }
+
+  .dash-b { border-bottom: 1px dashed var(--line); }
+  .dash-t { border-top: 1px dashed var(--line); }
+  .on-dark .dash-t, .on-dark.dash-t { border-top-color: rgb(255 255 255 / .18); }
+  .on-dark .dash-b { border-bottom-color: rgb(255 255 255 / .18); }
+
+  .meta { @apply font-mono text-xs uppercase tracking-[0.12em]; }
+}
+
+.skill-k2 { background-image: var(--grad-k2); }
+.skill-k3 { background-image: var(--grad-k3); }
+.skill-k4 { background-image: var(--grad-k4-stack); }
+@media (min-width: 64rem) { .skill-k4 { background-image: var(--grad-k4-wide); } }
